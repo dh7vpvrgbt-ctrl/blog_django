@@ -7,11 +7,11 @@ Proyecto base de un blog web desarrollado con Django.
 Este repositorio contiene la estructura inicial de un proyecto Django para construir un blog.
 Incluye la configuración base del proyecto (`blog_project`) y una aplicación llamada `posts`.
 
-En esta etapa todavía no hay modelos, vistas ni templates propios: es el punto de partida para las próximas unidades.
+El sitio ya tiene dos páginas HTML (Inicio y Acerca de) armadas con templates que heredan de un layout base, un menú de navegación y estilos CSS cargados como archivos estáticos. Todavía no usa modelos ni base de datos.
 
 ## Tecnologías
 
-- Python 3.10 o superior
+- Python 3.10 o superior (probado con Python 3.13)
 - Django 5.2 (versión exacta en `requirements.txt`)
 
 ## Instalación
@@ -31,7 +31,7 @@ cd blog_django
 Crear el entorno virtual:
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
 Activar el entorno virtual:
@@ -39,13 +39,13 @@ Activar el entorno virtual:
 En Windows PowerShell:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 En Linux o macOS:
 
 ```bash
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 Instalar dependencias:
@@ -64,9 +64,8 @@ python manage.py runserver
 
 Abrir en el navegador:
 
-```
-http://127.0.0.1:8000/
-```
+- Inicio: http://127.0.0.1:8000/
+- Acerca de: http://127.0.0.1:8000/acerca/
 
 Para detener el servidor, presionar `Ctrl + C`.
 
@@ -84,7 +83,22 @@ blog_django/
 │   ├── asgi.py
 │   └── wsgi.py
 └── posts/             # app principal del blog
+    ├── urls.py        # rutas de la app (inicio y acerca)
+    ├── views.py       # views que usan render()
+    ├── templates/
+    │   └── posts/
+    │       ├── base.html     # layout con menú y {% block content %}
+    │       ├── inicio.html   # extiende base.html
+    │       └── acerca.html   # extiende base.html
+    └── static/
+        └── posts/
+            └── css/
+                └── estilos.css
 ```
+
+## Flujo de una página
+
+`blog_project/urls.py` incluye `posts/urls.py` con `include()`. Cada ruta llama a una view de `posts/views.py`, que devuelve su template con `render()`. Los templates heredan de `base.html`, que carga `estilos.css` con `{% load static %}` y `{% static 'posts/css/estilos.css' %}`.
 
 ## Configuración
 
