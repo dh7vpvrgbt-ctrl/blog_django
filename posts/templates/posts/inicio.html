@@ -7,9 +7,23 @@
     <h1>Bienvenido al Blog Django</h1>
     <p>Este es un espacio para compartir publicaciones sobre programación, Python e inteligencia artificial.</p>
     <p>
-        El proyecto empezó como un sistema de consola en Python y ahora se está
-        convirtiendo en un sitio web hecho con Django. En esta etapa el sitio ya
-        tiene páginas HTML, herencia de templates, navegación y estilos propios.
+        El proyecto empezó como un sistema de consola en Python y ahora es un
+        sitio web hecho con Django. Las publicaciones se guardan en una base de
+        datos y se cargan desde el panel de administración.
     </p>
+</section>
+
+<section class="seccion">
+    <h2>Últimas publicaciones</h2>
+    {% for post in posts %}
+        <article class="post">
+            <h3>{{ post.titulo }}</h3>
+            <p class="post-datos">Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y H:i" }}</p>
+            <p>{{ post.contenido|truncatewords:30 }}</p>
+        </article>
+    {% empty %}
+        <p>Todavía no hay publicaciones.</p>
+    {% endfor %}
+    <p><a href="{% url 'posts:lista_posts' %}">Ver todas las publicaciones</a></p>
 </section>
 {% endblock %}

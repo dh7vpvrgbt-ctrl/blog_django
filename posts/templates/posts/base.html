@@ -11,8 +11,9 @@
     <header class="encabezado">
         <p class="logo">Blog Django</p>
         <nav class="menu">
-            <a href="{% url 'inicio' %}">Inicio</a>
-            <a href="{% url 'acerca' %}">Acerca de</a>
+            <a href="{% url 'posts:inicio' %}">Inicio</a>
+            <a href="{% url 'posts:lista_posts' %}">Posts</a>
+            <a href="{% url 'posts:acerca' %}">Acerca de</a>
         </nav>
     </header>
 

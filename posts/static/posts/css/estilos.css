@@ -44,6 +44,7 @@ body {
 
 .seccion {
     padding: 24px 32px;
+    margin-bottom: 24px;
     background-color: #ffffff;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
@@ -56,6 +57,28 @@ h1 {
 
 h2 {
     color: #2e6f95;
+}
+
+/* Publicaciones (posts traídos de la base de datos) */
+.post {
+    padding: 16px 0;
+    border-bottom: 1px solid #e0e4e8;
+}
+
+.post:last-of-type {
+    border-bottom: none;
+}
+
+.post h2,
+.post h3 {
+    margin: 0 0 4px;
+    color: #1f3a5f;
+}
+
+.post-datos {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: #666666;
 }
 
 /* Pie de página */

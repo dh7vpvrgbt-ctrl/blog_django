@@ -1,0 +1,21 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Posts | Blog Django{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h1>Publicaciones</h1>
+
+    {% for post in posts %}
+        <article class="post">
+            <h2>{{ post.titulo }}</h2>
+            <p class="post-datos">
+                Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y H:i" }} · {{ post.get_estado_display }}
+            </p>
+            <p>{{ post.contenido|linebreaksbr }}</p>
+        </article>
+    {% empty %}
+        <p>Todavía no hay publicaciones. Cargalas desde el panel <a href="/admin/">/admin/</a>.</p>
+    {% endfor %}
+</section>
+{% endblock %}
