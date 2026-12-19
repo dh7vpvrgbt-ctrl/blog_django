@@ -1,0 +1,21 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ titulo_pagina }} | Blog Django{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h1>{{ titulo_pagina }}</h1>
+
+    {# enctype="multipart/form-data" es obligatorio para que la imagen llegue al servidor #}
+    <form method="post" enctype="multipart/form-data" class="formulario">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="boton">Guardar</button>
+        {% if post %}
+            <a href="{% url 'posts:detalle_post' post.pk %}">Cancelar</a>
+        {% else %}
+            <a href="{% url 'posts:lista_posts' %}">Cancelar</a>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}

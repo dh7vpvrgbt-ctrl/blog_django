@@ -9,7 +9,7 @@
     <p>
         El proyecto empezó como un sistema de consola en Python y ahora es un
         sitio web hecho con Django. Las publicaciones se guardan en una base de
-        datos y se cargan desde el panel de administración.
+        datos y se pueden crear, editar y borrar desde el propio sitio, con una imagen opcional.
     </p>
 </section>
 
@@ -17,7 +17,7 @@
     <h2>Últimas publicaciones</h2>
     {% for post in posts %}
         <article class="post">
-            <h3>{{ post.titulo }}</h3>
+            <h3><a href="{% url 'posts:detalle_post' post.pk %}">{{ post.titulo }}</a></h3>
             <p class="post-datos">Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y H:i" }}</p>
             <p>{{ post.contenido|truncatewords:30 }}</p>
         </article>

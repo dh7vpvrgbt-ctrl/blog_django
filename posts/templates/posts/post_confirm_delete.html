@@ -1,0 +1,17 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Eliminar post | Blog Django{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <h1>Eliminar post</h1>
+    <p>¿Seguro que querés eliminar <strong>"{{ post.titulo }}"</strong>? Esta acción no se puede deshacer.</p>
+
+    {# El borrado solo ocurre al enviar este formulario (POST), nunca con un simple link #}
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="boton boton-peligro">Sí, eliminar</button>
+        <a href="{% url 'posts:detalle_post' post.pk %}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

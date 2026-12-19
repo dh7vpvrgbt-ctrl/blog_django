@@ -20,6 +20,8 @@ class Post(models.Model):
     # auto_now_add=True: Django completa la fecha solo, al crear el post
     fecha_creacion = models.DateTimeField("fecha de creación", auto_now_add=True)
     estado = models.CharField("estado", max_length=10, choices=ESTADOS, default=BORRADOR)
+    # Imagen opcional del post: se guarda en media/posts/ (necesita Pillow)
+    imagen = models.ImageField(upload_to='posts/', null=True, blank=True)
 
     class Meta:
         verbose_name = "post"
